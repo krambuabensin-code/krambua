@@ -476,5 +476,10 @@
       "icon": "wc"
     }
   ],
-  "closures": []
+  "closures": [
+    {
+      "from": "2026-12-25",
+      "note": "Stengd 1. juledag"
+    }
+  ]
 }
