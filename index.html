@@ -405,6 +405,34 @@ footer .foot-grid h4{color:rgba(255,255,255,.55)}
 footer .copyright{color:rgba(255,255,255,.55)}
 footer .foot-grid img{background:#fff;padding:8px 10px;border-radius:8px;height:46px;width:auto}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c55df6da-3c31-4f6d-950e-32640713e05a" data-auto-track="false" data-domains="krambua-skånevik.no,xn--krambua-sknevik-qlb.no"></script>
+<script>
+/* Statistikk (Umami, utan cookies) */
+(function(){
+  function track(){ try { if (window.umami && window.umami.track) window.umami.track.apply(window.umami, arguments); } catch(e){} }
+  var last = '';
+  function view(){
+    var u = '/' + (location.hash || '#/').replace(/^#\/?/, '');
+    if (u === last) return; last = u;
+    try { if (window.umami && window.umami.track) window.umami.track(function(p){ return Object.assign({}, p, {url: u, title: document.title}); }); } catch(e){}
+  }
+  window.addEventListener('load', view);
+  window.addEventListener('hashchange', function(){ setTimeout(view, 50); });
+  document.addEventListener('click', function(ev){
+    var t = ev.target; if (!t || !t.closest) return;
+    var a = t.closest('a[href^="tel:"]');
+    if (a){
+      var where = a.classList.contains('order-btn') ? 'topp' : a.closest('footer') ? 'botn' : a.classList.contains('big-link') ? 'kontaktside' : a.classList.contains('btn') ? 'menyside' : 'annan';
+      track('Ring-Bestill', {plassering: where}); return;
+    }
+    if (t.closest('a[href^="mailto:"]')){ track('E-post'); return; }
+    var chip = t.closest('.chip'); if (chip){ track('Meny-kategori', {kategori: (chip.getAttribute('href')||'').replace('#/meny/','')}); return; }
+    var tile = t.closest('.tile'); if (tile){ track('Framside-kort', {til: (tile.getAttribute('href')||'').replace('#/','')}); return; }
+    var lb = t.closest('[data-lang]'); if (lb){ track('Språk', {språk: lb.getAttribute('data-lang')}); return; }
+    if (t.closest('.burger, #burger')) track('Opna-meny-skuffen');
+  });
+})();
+</script>
 </head>
 <body>
 
