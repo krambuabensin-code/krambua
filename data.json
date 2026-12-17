@@ -479,11 +479,8 @@
   "closures": [
     {
       "from": "2026-12-24",
-      "note": "Stengd julafta"
-    },
-    {
-      "from": "2026-12-25",
-      "note": "Stengd 1. juledag"
+      "to": "2026-12-25",
+      "note": "Stengd julafta og 1. juledag"
     },
     {
       "from": "2026-12-31",
