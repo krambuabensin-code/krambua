@@ -400,21 +400,27 @@
           "it": "Diesel colorato"
         },
         {
-          "nn": "Bensin blyfri 95",
-          "en": "Unleaded petrol 95",
+          "nn": "Bensin blyfri 95 (E10)",
+          "en": "95 E10 RON",
           "de": "Bleifreies Benzin 95",
           "fr": "Essence sans plomb 95",
-          "it": "Benzina senza piombo 95"
+          "it": "Lei cosa usa ? Senza piombo ?"
+        },
+        {
+          "nn": "Bensin blyfri 98 (E5)"
         },
         {
           "nn": "Blank diesel",
-          "en": "Clear diesel",
-          "de": "Klarer Diesel",
-          "fr": "Diesel standard",
-          "it": "Diesel standard"
+          "en": "blank",
+          "de": "Dieselkraftstoff",
+          "fr": "Glacé",
+          "it": "vuota"
         }
       ],
-      "icon": "fuel"
+      "icon": "fuel",
+      "note": {
+        "nn": "Ope 24 timar i døgnet. Bensin blyfri 98 (E5) finn ein på kaien."
+      }
     },
     {
       "title": {
@@ -447,7 +453,14 @@
           "it": "Doccia"
         }
       ],
-      "icon": "wash"
+      "icon": "wash",
+      "note": {
+        "nn": "Vaskerommet og dusjen er opne i opningstida.",
+        "en": "Directory to store information about all torrents currently opened in KTorrent.",
+        "de": "Ordner zum Speichern von Informationen über alle derzeit in KTorrent geöffneten Torrents.",
+        "fr": "Répertoire où enregistrer les informations sur les torrents actuellement ouverts dans KTorrent.",
+        "it": "Cartelle per le informazioni sui torrent attualmente aperti in KTorrent."
+      }
     },
     {
       "title": {
