@@ -4,187 +4,242 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
 <title>Admin – Krambua</title>
 <link rel="icon" type="image/png" href="../images/icon-32.png">
 <style>
-:root{--bg:#F7F5F0;--paper:#fff;--ink:#1F1B18;--soft:#6F675E;--faint:#A39B90;--line:#E4DFD5;--accent:#A8402F;--ok:#3F7A4C;--bad:#B3261E}
+:root{
+  --bg:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--soft:#6E6E73;--faint:#AEAEB2;--line:rgba(0,0,0,.09);--fill:#F2F2F4;
+  --accent:#D41F2D;--accent-deep:#B01822;--accent-soft:rgba(212,31,45,.1);--ok:#1F8A4C;--bad:#C4231A;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px -12px rgba(0,0,0,.12);--glass:rgba(255,255,255,.78);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000000;--card:#1C1C1E;--ink:#F5F5F7;--soft:#A1A1A6;--faint:#636366;--line:rgba(255,255,255,.12);--fill:#2C2C2E;
+  --accent:#FF4553;--accent-deep:#FF6A75;--accent-soft:rgba(255,69,83,.16);--ok:#4CD38A;--bad:#FF6B61;
+  --shadow:0 1px 2px rgba(0,0,0,.5);--glass:rgba(28,28,30,.78);}
+  .logo{filter:brightness(0) invert(1)}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;padding-bottom:110px}
-.wrap{max-width:860px;margin:0 auto;padding:0 18px}
-header.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-header.top img{height:28px}
-header.top .r{display:flex;gap:10px;align-items:center;font-size:14px}
-a{color:var(--accent)}
-h1{font-size:26px;font-weight:600;margin:28px 0 6px}
-h2{font-size:18px;font-weight:600;margin:0 0 12px}
-p.lead{color:var(--soft);margin-bottom:20px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
-label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin:12px 0 4px}
-label:first-child{margin-top:0}
-input[type=text],input[type=password],input[type=number],input[type=time],input[type=datetime-local],textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
-input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
-textarea{min-height:84px;resize:vertical}
-.row{display:grid;gap:10px}
-.row.c2{grid-template-columns:1fr 1fr}
-.row.c3{grid-template-columns:1fr 1fr 1fr}
-@media(max-width:560px){.row.c3{grid-template-columns:1fr 1fr}}
-button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;padding:9px 14px;color:var(--ink)}
-button:hover{border-color:var(--ink)}
-button.primary{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;padding:12px 22px}
-button.primary:hover{background:var(--accent);border-color:var(--accent)}
-button.danger{color:var(--bad)}
-button.small{padding:5px 10px;font-size:13px}
-button:disabled{opacity:.5;cursor:default}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 18px;overflow-x:auto}
-.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;font-weight:600;color:var(--soft);white-space:nowrap}
-.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
-.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.item{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;background:#FCFBF8}
-.item .head{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
-details{margin-top:8px}
-details>summary{cursor:pointer;font-size:13px;color:var(--soft)}
-details .row{margin-top:8px}
-.cat>summary{font-size:17px;font-weight:600;color:var(--ink);padding:4px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cat>summary::-webkit-details-marker{display:none}
-.cat>summary::after{content:"▾";color:var(--faint)}
-.cat[open]>summary::after{content:"▴"}
-.help{font-size:14px;color:var(--soft)}
-.help ol{margin:8px 0 8px 20px}
-.help li{margin-bottom:6px}
-code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
-.savebar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:20}
-.savebar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between}
-.status{font-size:14px;color:var(--soft)}
-.status.ok{color:var(--ok);font-weight:600}
-.status.bad{color:var(--bad);font-weight:600}
-.dirty{color:var(--accent);font-weight:600}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased;padding-bottom:120px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent-soft);outline-offset:1px}
 .hidden{display:none!important}
-.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);font-weight:400;margin:12px 0 0}
-.chk input{width:18px;height:18px}
+header.top{position:sticky;top:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+header.top .in{max-width:1080px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header.top .brand{display:flex;align-items:center;gap:12px}
+header.top img{height:26px;display:block}
+header.top .tag{font-size:13px;color:var(--soft);font-weight:500;padding-left:12px;border-left:1px solid var(--line)}
+header.top .r{display:flex;align-items:center;gap:10px;font-size:14px}
+.shell{max-width:1080px;margin:0 auto;padding:0 20px}
+.layout{display:block}
+@media(min-width:900px){.layout{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;padding-top:32px}}
+nav.side{display:flex;gap:6px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+nav.side::-webkit-scrollbar{display:none}
+nav.side .grp{display:none}
+nav.side button{flex:none;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--soft);font:inherit;font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.side button svg{width:18px;height:18px;flex:none}
+nav.side button:hover{background:var(--fill);color:var(--ink)}
+nav.side button.on{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){
+  nav.side{flex-direction:column;overflow:visible;position:sticky;top:84px;padding:0;gap:2px}
+  nav.side .grp{display:block;font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;padding:18px 12px 6px}
+  nav.side .grp:first-child{padding-top:0}
+  nav.side button{border-radius:10px;padding:9px 12px;width:100%}
+  nav.side button.on{background:var(--accent-soft);color:var(--accent)}
+}
+main{min-width:0;padding-bottom:20px}
+h1{font-size:clamp(28px,4vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:22px 0 8px}
+h2{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:0 0 4px}
+h3{font-size:15px;font-weight:600;margin:0 0 8px}
+p.lead{color:var(--soft);font-size:17px;margin-bottom:22px;max-width:62ch}
+.card{background:var(--card);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card>h2+.sub{margin-bottom:14px}
+.sub{color:var(--soft);font-size:14px}
+label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],input[type=password],input[type=number],input[type=time],input[type=date],input[type=email],input[type=url],input[type=datetime-local],input[type=search],textarea,select{width:100%;padding:11px 13px;border:1.5px solid transparent;border-radius:11px;font:inherit;background:var(--fill);color:var(--ink);-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--accent);background:var(--card);box-shadow:0 0 0 4px var(--accent-soft)}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+textarea.tall{min-height:150px}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.row{display:grid;gap:12px}
+.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:620px){.row.c2,.row.c3{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border-radius:999px;border:0;background:var(--fill);padding:9px 16px;color:var(--ink);font-weight:500;transition:background .15s,transform .05s}
+button:hover{background:var(--line)}
+button:active{transform:scale(.98)}
+button.primary{background:var(--accent);color:#fff;font-weight:600;padding:11px 22px}
+button.primary:hover{background:var(--accent-deep)}
+button.ghost{background:transparent;color:var(--accent)}
+button.ghost:hover{background:var(--accent-soft)}
+button.danger{color:var(--bad);background:transparent}
+button.danger:hover{background:var(--accent-soft)}
+button.small{padding:6px 12px;font-size:13px}
+button:disabled{opacity:.45;cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.item{background:var(--fill);border-radius:14px;padding:14px;margin-top:12px}
+.item input,.item textarea,.item select{background:var(--card)}
+.item .head{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.item .head b{font-weight:600}
+.seg{display:inline-flex;background:var(--fill);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{background:transparent;padding:6px 14px;font-size:14px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15);color:var(--ink)}
+details>summary{cursor:pointer;font-size:14px;color:var(--soft);margin-top:12px;list-style:none;display:flex;align-items:center;gap:6px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"›";display:inline-block;transition:transform .15s;font-size:18px;line-height:1}
+details[open]>summary::before{transform:rotate(90deg)}
+details.cat{padding:0;overflow:hidden}
+details.cat>summary{padding:18px 20px;margin:0;color:var(--ink);font-size:17px;font-weight:600;justify-content:space-between}
+details.cat>summary::before{display:none}
+details.cat>summary::after{content:"›";transform:rotate(90deg);color:var(--faint);font-size:20px;transition:transform .15s}
+details.cat[open]>summary::after{transform:rotate(-90deg)}
+details.cat .body{padding:0 20px 20px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);font-weight:400;margin:14px 0 0;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
 .empty{color:var(--faint);padding:10px 0}
+.help{font-size:15px;color:var(--soft)}
+.help ol{margin:10px 0 10px 20px}.help li{margin-bottom:6px}
+code{background:var(--fill);padding:2px 7px;border-radius:6px;font-size:13px}
+.savebar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:min(560px,calc(100% - 28px));background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:999px;box-shadow:0 10px 40px -8px rgba(0,0,0,.28),0 0 0 1px var(--line);padding:8px 8px 8px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.status{font-size:14px;color:var(--soft);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status.ok{color:var(--ok);font-weight:600}.status.bad{color:var(--bad);font-weight:600;white-space:normal}.status.dirty{color:var(--accent);font-weight:600}
+.pv{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:6px}
+.pv .tile{background:var(--fill);border-radius:14px;padding:10px}
+.pv img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--card)}
+.pv img.contain{object-fit:contain;padding:14px}
+.pv .nm{font-size:14px;font-weight:600;margin:10px 2px 2px}.pv .ds{font-size:12.5px;color:var(--soft);margin:0 2px 8px}
+.pv .tile.pending{outline:2px solid var(--accent)}
+.pv label.upl{display:inline-flex;align-items:center;background:var(--card);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--accent);cursor:pointer;margin:0}
+.pv label.upl input{display:none}
+.login{max-width:460px;margin:12vh auto 0;text-align:center}
+.login img{height:40px;margin:0 auto 22px;display:block}
+.login .card{text-align:left}
+.search{margin-bottom:14px}
+.kv{margin-top:14px}.kv label{margin-top:0}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;margin-left:8px}
 </style>
 </head>
 <body>
 
-<header class="top"><div class="wrap">
-  <img src="../images/logo.png" alt="Krambua">
+<header class="top"><div class="in">
+  <div class="brand"><img class="logo" src="../images/logo.png" alt="Krambua"><span class="tag">Admin</span></div>
   <div class="r"><a href="../" target="_blank" rel="noopener">Sjå nettsida ↗</a><button class="small hidden" id="logoutBtn">Logg ut</button></div>
 </div></header>
 
-<div class="wrap">
+<div class="shell">
 
 <!-- ======== Innlogging ======== -->
-<section id="loginView">
-  <h1>Admin</h1>
-  <p class="lead">Her endrar du prisar, tilbod, arrangement og opningstider på nettsida.</p>
+<section id="loginView" class="login">
+  <img class="logo" src="../images/logo.png" alt="Krambua">
+  <h1>Logg inn</h1>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Endre tekstar, prisar, tilbod, tenester, kontaktinfo og bilete på nettsida.</p>
   <div class="card">
-    <h2>Koble til</h2>
     <label for="tokenIn">Tilgangsnøkkel frå GitHub</label>
     <input type="password" id="tokenIn" placeholder="github_pat_…" autocomplete="off">
     <details><summary>Endre repo (vanlegvis ikkje nødvendig)</summary>
-      <div class="row c2">
-        <div><label for="repoIn">Repo</label><input type="text" id="repoIn" value="krambuabensin-code/Krambua-meny"></div>
+      <div class="row c2" style="margin-top:10px">
+        <div><label for="repoIn">Repo</label><input type="text" id="repoIn" value="krambuabensin-code/krambua"></div>
         <div><label for="branchIn">Branch</label><input type="text" id="branchIn" value="main"></div>
       </div>
     </details>
     <div class="tools"><button class="primary" id="loginBtn">Koble til</button></div>
-    <p class="status" id="loginStatus" style="margin-top:10px"></p>
+    <p class="status" id="loginStatus" style="margin-top:12px;white-space:normal"></p>
   </div>
   <div class="card help">
     <h2>Slik lagar du tilgangsnøkkelen (éin gong)</h2>
     <ol>
-      <li>Logg inn på <b>github.com</b> og gå til <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>, eller opne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">denne lenka</a>.</li>
-      <li>Namn: <code>Krambua admin</code>. Utløp: vel lengst mogleg (til dømes 1 år).</li>
-      <li>Under <b>Repository access</b>: vel <b>Only select repositories</b> og vel <code>Krambua-meny</code>.</li>
-      <li>Under <b>Permissions → Repository permissions</b>: set <b>Contents</b> til <b>Read and write</b>.</li>
-      <li>Trykk <b>Generate token</b>, kopier nøkkelen og lim han inn her. Nettlesaren hugsar han på denne eininga.</li>
+      <li>Opne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">denne lenka</a> på GitHub (Settings → Developer settings → Fine-grained tokens).</li>
+      <li>Namn: <code>Krambua admin</code>. Utløp: vel lengst mogleg.</li>
+      <li>Under <b>Repository access</b>: vel <b>Only select repositories</b> og vel <code>krambua</code>.</li>
+      <li>Under <b>Repository permissions</b>: set <b>Contents</b> til <b>Read and write</b>.</li>
+      <li>Trykk <b>Generate token</b>, kopier nøkkelen og lim han inn her.</li>
     </ol>
-    <p>Nøkkelen gjeld berre dette eine repoet. Mistar du han, slettar du han på same stad på GitHub. Del han ikkje med andre.</p>
+    <p>Nøkkelen gjeld berre dette eine repoet og ligg berre i nettlesaren din. Del han ikkje med andre.</p>
   </div>
 </section>
 
 <!-- ======== Editor ======== -->
 <section id="editView" class="hidden">
-  <h1>Rediger nettsida</h1>
-  <p class="lead">Endringar går live ca. eitt minutt etter at du trykkjer <b>Lagre</b>.</p>
-  <div class="tabs" id="tabs">
-    <button data-tab="offers" class="on">Tilbod</button>
-    <button data-tab="menu">Meny og prisar</button>
-    <button data-tab="event">Arrangement</button>
-    <button data-tab="hours">Opningstider</button>
-    <button data-tab="closed">Stengde dagar</button>
-  </div>
-  <div id="tab-offers"></div>
-  <div id="tab-menu" class="hidden"></div>
-  <div id="tab-event" class="hidden"></div>
-  <div id="tab-hours" class="hidden"></div>
-  <div id="tab-closed" class="hidden"></div>
+ <div class="layout">
+  <nav class="side" id="tabs"></nav>
+  <main>
+    <div id="tabHead"></div>
+    <div id="pane"></div>
+  </main>
+ </div>
 </section>
 </div>
 
-<div class="savebar hidden" id="saveBar"><div class="wrap">
+<div class="savebar hidden" id="saveBar">
   <span class="status" id="saveStatus">Ingen endringar</span>
-  <div style="display:flex;gap:8px">
-    <button id="reloadBtn">Forkast</button>
+  <div style="display:flex;gap:6px;flex:none">
+    <button id="reloadBtn" class="small">Forkast</button>
     <button class="primary" id="saveBtn" disabled>Lagre</button>
   </div>
-</div></div>
+</div>
 
 <script>
 (function(){
-  var LANGS = [['nn','Nynorsk'],['en','Engelsk'],['de','Tysk'],['fr','Fransk'],['it','Italiensk']];
-  var cfg = {token:'', repo:'krambuabensin-code/Krambua-meny', branch:'main', path:'data.json'};
-  // på github.io-adresse (til dømes testrepo): finn repoet frå URL-en
+  var LANGS = [['nn','Nynorsk'],['en','English'],['de','Deutsch'],['fr','Français'],['it','Italiano']];
+  var cfg = {token:'', repo:'krambuabensin-code/krambua', branch:'main', path:'data.json'};
   (function(){ var m = /^([^.]+)\.github\.io$/.exec(location.hostname), seg = location.pathname.split('/').filter(Boolean)[0];
     if (m && seg && seg !== 'admin') cfg.repo = m[1] + '/' + seg; })();
-  var data = null, sha = null, dirty = false, curTab = 'offers';
+  var orig = null, data = null, defaults = null, pending = {}, dirty = false, curTab = 'offers', textLang = 'nn', textQuery = '';
   var $ = function(id){ return document.getElementById(id); };
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-  try{ var s = JSON.parse(localStorage.getItem('krambuaAdmin') || 'null'); if (s){ cfg.token = s.token || ''; cfg.repo = s.repo || cfg.repo; cfg.branch = s.branch || cfg.branch; } }catch(e){}
+  try{ var s0 = JSON.parse(localStorage.getItem('krambuaAdmin') || 'null'); if (s0){ cfg.token = s0.token || ''; cfg.repo = (s0.repo || cfg.repo).replace(/\/Krambua-meny$/i,'/krambua'); cfg.branch = s0.branch || cfg.branch; } }catch(e){}
   $('repoIn').value = cfg.repo; $('branchIn').value = cfg.branch;
 
   /* ---------- GitHub API ---------- */
-  function api(method, body){
-    var url = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + cfg.path + (method === 'GET' ? '?ref=' + encodeURIComponent(cfg.branch) + '&t=' + Date.now() : '');
-    return fetch(url, {
-      method: method,
-      headers: {'Authorization':'Bearer ' + cfg.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'},
-      body: body ? JSON.stringify(body) : undefined,
-      cache: 'no-store'
-    }).then(function(r){
-      return r.json().catch(function(){ return {}; }).then(function(j){
-        if (!r.ok){ var e = new Error(j.message || ('HTTP ' + r.status)); e.status = r.status; throw e; }
-        return j;
-      });
-    });
+  function ghFetch(path, method, body){
+    var url = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + path + (method === 'GET' ? '?ref=' + encodeURIComponent(cfg.branch) + '&t=' + Date.now() : '');
+    return fetch(url, {method:method, headers:{'Authorization':'Bearer ' + cfg.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}, body: body ? JSON.stringify(body) : undefined, cache:'no-store'})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok){ var e = new Error(j.message || ('HTTP ' + r.status)); e.status = r.status; throw e; } return j; }); });
   }
-  function b64d(b64){ var bin = atob(b64.replace(/\s/g,'')); var bytes = new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder('utf-8').decode(bytes); }
+  function b64d(b64){ var bin = atob(b64.replace(/\s/g,'')), bytes = new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder('utf-8').decode(bytes); }
   function b64e(str){ var bytes = new TextEncoder().encode(str), bin = ''; for (var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]); return btoa(bin); }
 
   function load(){
-    return api('GET').then(function(j){
-      sha = j.sha; data = JSON.parse(b64d(j.content));
-      normalize(); setDirty(false); renderAll();
-    });
+    return ghFetch(cfg.path, 'GET').then(function(j){
+      data = JSON.parse(b64d(j.content)); normalize(); orig = JSON.parse(JSON.stringify(data)); pending = {}; setDirty(false);
+      return loadDefaults();
+    }).then(function(){ renderAll(); });
   }
   function normalize(){
     data.categories = data.categories || []; data.offers = data.offers || [];
-    data.addons = data.addons || {cheese:10,bacon:15,fries:45,drink:40};
-    data.hours = data.hours || {open:'09:00',close:'21:00',foodUntil:'20:30'};
+    data.addons = data.addons || {cheese:10,bacon:15,fries:45,drink:44};
+    data.hours = data.hours || {open:'10:00',close:'21:00',foodUntil:'20:30'};
     if (!data.offersPerWeek) data.offersPerWeek = 2;
-    data.closures = data.closures || [];
+    data.closures = data.closures || []; data.services = data.services || [];
+    data.texts = data.texts || {}; data.contact = data.contact || {};
   }
 
-  /* ---------- Login ---------- */
+  /* ---------- Standardtekstar frå nettsida ---------- */
+  function loadDefaults(){
+    return fetch('../index.html?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(h){
+      var d = {tr:{}, icons:[], used:{}};
+      try{ d.tr = JSON.parse(/var translations = (\{.*?\});\n/s.exec(h)[1]); }catch(e){}
+      try{ var ex = JSON.parse(/var EXTRA_TR = (\{.*?\});\n/s.exec(h)[1]); Object.keys(ex).forEach(function(l){ d.tr[l] = d.tr[l] || {}; for (var k in ex[l]) d.tr[l][k] = ex[l][k]; }); }catch(e){}
+      try{ var ic = /var SVC_ICONS = (\{.*?\});\n/s.exec(h)[1]; d.icons = Object.keys(JSON.parse(ic)); }catch(e){}
+      var body = h.replace(/var translations = .*?\n/, '').replace(/var EXTRA_TR = .*?\n/, '');
+      Object.keys(d.tr.nn || {}).forEach(function(k){
+        if (/^d_/.test(k)) return;
+        if (/^(f_|col|legend)/.test(k) || body.indexOf('data-i18n="'+k+'"') > -1 || body.indexOf("T('"+k+"')") > -1 || body.indexOf("'"+k+"'") > -1 || body.indexOf('"'+k+'"') > -1) d.used[k] = true;
+      });
+      defaults = d;
+    }).catch(function(){ defaults = {tr:{}, icons:[], used:{}}; });
+  }
+
+  /* ---------- Innlogging ---------- */
   function showEditor(on){
     $('loginView').classList.toggle('hidden', on); $('editView').classList.toggle('hidden', !on);
     $('saveBar').classList.toggle('hidden', !on); $('logoutBtn').classList.toggle('hidden', !on);
   }
   function connect(){
     cfg.token = $('tokenIn').value.trim() || cfg.token; cfg.repo = $('repoIn').value.trim(); cfg.branch = $('branchIn').value.trim() || 'main';
-    var st = $('loginStatus'); st.className = 'status';
+    var st = $('loginStatus'); st.className = 'status'; st.style.whiteSpace = 'normal';
     if (!cfg.token){ st.textContent = 'Lim inn nøkkelen først.'; st.className = 'status bad'; return; }
     st.textContent = 'Koblar til …';
     load().then(function(){
@@ -193,8 +248,7 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
     }).catch(function(e){
       st.className = 'status bad';
       st.textContent = e.status === 401 ? 'Nøkkelen vart ikkje godtatt. Sjekk at du kopierte heile.' :
-        e.status === 404 ? 'Fann ikkje data.json. Sjekk repo-namnet og at nøkkelen har tilgang til repoet, og at data.json er lasta opp.' :
-        'Feil: ' + e.message;
+        e.status === 404 ? 'Fann ikkje data.json. Sjekk repo-namnet og at nøkkelen har tilgang til repoet.' : 'Feil: ' + e.message;
     });
   }
   $('loginBtn').onclick = connect;
@@ -202,12 +256,68 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
   $('logoutBtn').onclick = function(){ if (dirty && !confirm('Du har ulagra endringar. Logge ut likevel?')) return; try{ localStorage.removeItem('krambuaAdmin'); }catch(e){} location.reload(); };
   if (cfg.token){ $('tokenIn').value = cfg.token; connect(); }
 
-  /* ---------- Dirty / save ---------- */
+
+  /* ---------- Automatisk omsetjing (nynorsk -> andre språk) ---------- */
+  var TL = {en:'en', de:'de', fr:'fr', it:'it'};
+  function ent(t){ var x = document.createElement('textarea'); x.innerHTML = t; return x.value; }
+  function trOne(text, l){
+    var parts = text.match(/[^.!?\n]+[.!?]*\s*/g) || [text], chunks = [], cur = '';
+    parts.forEach(function(p){ if ((cur + p).length > 420){ if (cur) chunks.push(cur); cur = p; } else cur += p; }); if (cur) chunks.push(cur);
+    var out = [], i = 0;
+    function next(){
+      if (i >= chunks.length) return Promise.resolve(out.join('').replace(/\s+$/,''));
+      var c = chunks[i++], lead = (/^\s*/.exec(c)||[''])[0], trail = (/\s*$/.exec(c)||[''])[0];
+      if (!c.trim()) { out.push(c); return next(); }
+      return fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(c.trim()) + '&langpair=nn-NO|' + TL[l]).then(function(r){ return r.json(); }).then(function(j){
+        var t = j && j.responseData && j.responseData.translatedText;
+        if (!t || (j.responseStatus && +j.responseStatus !== 200) || /MYMEMORY WARNING|INVALID/i.test(t)) throw new Error('omsetjing feila');
+        out.push(lead + ent(t) + trail); return next(); });
+    }
+    return next();
+  }
+  function autoTranslate(){
+    var tasks = [];
+    function langObj(o, oo){
+      if (!o || typeof o.nn !== 'string' || !o.nn.trim()) return;
+      var changed = !oo || oo.nn !== o.nn;
+      Object.keys(TL).forEach(function(l){ if (changed ? (!oo || !o[l] || o[l] === oo[l] || true) : !String(o[l] || '').trim()) { if (changed || !String(o[l] || '').trim()) tasks.push({o:o, l:l, src:o.nn}); } });
+    }
+    data.categories.forEach(function(c, ci){
+      var oc = (orig.categories || []).filter(function(x){ return x.id === c.id; })[0] || {};
+      langObj(c.name, oc.name); langObj(c.note, oc.note);
+      (c.items || []).forEach(function(it, ii){ var oi = (oc.items || [])[ii] || {}; langObj(it.name, oi.name); langObj(it.note, oi.note); });
+      (c.images || []).forEach(function(im, ii){ langObj(im.alt, ((oc.images || [])[ii] || {}).alt); });
+    });
+    data.services.forEach(function(g, gi){
+      var og = (orig.services || [])[gi] || {};
+      langObj(g.title, og.title); langObj(g.note, og.note);
+      (g.items || []).forEach(function(it, ii){ langObj(it, (og.items || [])[ii]); });
+    });
+    Object.keys(data.texts || {}).forEach(function(k){
+      var o = data.texts[k]; if (k === 'hoursLine' || k === 'limitedFoodNote') { if (!o || !String(o.nn || '').trim()) return; }
+      if (!o || typeof o.nn !== 'string' || !o.nn.trim()) return;
+      var oo = (orig.texts || {})[k];
+      if (oo && oo.nn === o.nn) return;
+      Object.keys(TL).forEach(function(l){ tasks.push({o:o, l:l, src:decAmp(o.nn), txt:true}); });
+    });
+    var n = 0, failed = 0, i = 0, st = $('saveStatus');
+    function next(){
+      if (i >= tasks.length) return Promise.resolve();
+      var t = tasks[i++]; st.className = 'status'; st.textContent = 'Omset til andre språk (' + i + '/' + tasks.length + ') …';
+      return trOne(t.src, t.l).then(function(v){ if (v) t.o[t.l] = v; }, function(){ failed++; }).then(next);
+    }
+    return next().then(function(){ if (failed) autoTranslate.failed = failed; });
+  }
+
+  /* ---------- Lagring ---------- */
   function setDirty(d){
     dirty = d; $('saveBtn').disabled = !d;
     var s = $('saveStatus'); s.className = 'status' + (d ? ' dirty' : ''); s.textContent = d ? 'Ulagra endringar' : 'Ingen endringar';
   }
   window.addEventListener('beforeunload', function(e){ if (dirty){ e.preventDefault(); e.returnValue = ''; } });
+  function num(v){ var n = parseFloat(String(v).replace(',','.')); return isNaN(n) ? undefined : n; }
+  function encAmp(s){ return String(s).replace(/&(?!(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);)/g,'&amp;'); }
+  function decAmp(s){ return String(s == null ? '' : s).replace(/&amp;/g,'&'); }
   function validate(){
     var errs = [];
     data.categories.forEach(function(c){
@@ -216,16 +326,19 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
         var n = it.name && it.name.nn ? it.name.nn : '(utan namn)';
         if (!it.name || !String(it.name.nn || '').trim()) errs.push('Ei rett i «' + (c.name && c.name.nn || '') + '» manglar namn.');
         if (isNaN(parseFloat(String(it.price).replace(',','.')))) errs.push('«' + n + '» har ugyldig pris.');
-        if (it.withDrink !== undefined && it.withDrink !== '' && isNaN(parseFloat(String(it.withDrink).replace(',','.')))) errs.push('«' + n + '» har ugyldig pris med drikke.');
+        if (it.withDrink !== undefined && it.withDrink !== '' && it.withDrink !== null && isNaN(parseFloat(String(it.withDrink).replace(',','.')))) errs.push('«' + n + '» har ugyldig pris med drikke.');
       });
     });
     data.offers.forEach(function(o){ if (!String(o.name || '').trim()) errs.push('Eit tilbod manglar namn.'); if (!String(o.price || '').trim()) errs.push('Tilbodet «' + (o.name || '') + '» manglar pris.'); });
     (data.closures||[]).forEach(function(c){ if (!c.from) errs.push('Ei stengd dag manglar «Frå»-dato.'); else if (c.to && c.to < c.from) errs.push('«Til og med» kan ikkje vere før «Frå».'); });
+    (data.services||[]).forEach(function(g){ if (!g.title || !String(g.title.nn || '').trim()) errs.push('Ei teneste-gruppe manglar tittel.'); });
+    var ph = (data.contact.phone || '').replace(/\D/g,''); if (data.contact.phone && ph.length < 8) errs.push('Telefonnummeret ser for kort ut.');
+    if (data.contact.email && !/^\S+@\S+\.\S+$/.test(data.contact.email)) errs.push('E-postadressa ser ugyldig ut.');
     return errs;
   }
+  function slug(s){ return String(s || 'kategori').toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '-' + Math.random().toString(36).slice(2,5); }
   function clean(){
     var d = JSON.parse(JSON.stringify(data));
-    function num(v){ var n = parseFloat(String(v).replace(',','.')); return isNaN(n) ? undefined : n; }
     d.categories.forEach(function(c){
       delete c._open;
       if (!c.id) c.id = slug(c.name.nn);
@@ -236,6 +349,7 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
       });
       if (c.note && !String(c.note.nn || '').trim()) delete c.note;
       if (!c.addons) delete c.addons;
+      if (c.images && !c.images.length) delete c.images;
     });
     ['cheese','bacon','fries','drink'].forEach(function(k){ d.addons[k] = num(d.addons[k]) || 0; });
     d.offersPerWeek = parseInt(d.offersPerWeek,10) || 2;
@@ -243,20 +357,47 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
     d.closures = (d.closures || []).filter(function(c){ return c && c.from; }).map(function(c){
       var o = {from: c.from}; if (c.to && c.to > c.from) o.to = c.to; if (String(c.note || '').trim()) o.note = String(c.note).trim(); return o;
     }).sort(function(a,b){ return a.from < b.from ? -1 : 1; });
+    d.services = (d.services || []).filter(function(g){ return g.title && String(g.title.nn || '').trim(); }).map(function(g){
+      g.items = (g.items || []).filter(function(i){ return i && String(i.nn || '').trim(); });
+      if (g.note && !String(g.note.nn || '').trim()) delete g.note;
+      return g;
+    });
+    // tekstar: berre dei som skil seg frå standard (eller eigne opningstekstar)
+    var out = {}, tr = (defaults && defaults.tr) || {};
+    Object.keys(d.texts || {}).forEach(function(k){
+      var o = d.texts[k] || {}, r = {};
+      LANGS.forEach(function(L){ var l = L[0], v = o[l]; if (typeof v !== 'string' || !v.trim()) return;
+        v = (k === 'hoursLine' || k === 'limitedFoodNote') ? v.trim() : encAmp(v.trim());
+        var def = tr[l] && tr[l][k]; if (def !== undefined && v === def && k !== 'hoursLine' && k !== 'limitedFoodNote') return; r[l] = v; });
+      if (Object.keys(r).length) out[k] = r;
+    });
+    d.texts = out;
+    var c2 = {}; Object.keys(d.contact || {}).forEach(function(k){ var v = String(d.contact[k] || '').trim(); if (v) c2[k] = v; }); d.contact = c2;
+    if (!Object.keys(d.contact).length) delete d.contact; if (!Object.keys(d.texts).length) delete d.texts;
     return d;
+  }
+  function uploadPending(){
+    var paths = Object.keys(pending), i = 0;
+    function next(){
+      if (i >= paths.length) return Promise.resolve();
+      var p = paths[i++]; $('saveStatus').textContent = 'Lastar opp bilete ' + i + ' av ' + paths.length + ' …';
+      return ghFetch(p, 'GET').then(function(c){ return c.sha; }, function(e){ if (e.status === 404) return undefined; throw e; })
+        .then(function(sha){ var body = {message:'Nytt bilete frå admin: ' + p, content: pending[p].b64, branch: cfg.branch}; if (sha) body.sha = sha; return ghFetch(p, 'PUT', body); })
+        .then(function(){ delete pending[p]; return next(); });
+    }
+    return next();
   }
   function save(){
     var errs = validate();
     if (errs.length){ var s = $('saveStatus'); s.className = 'status bad'; s.textContent = errs[0]; return; }
     var btn = $('saveBtn'); btn.disabled = true; $('saveStatus').className = 'status'; $('saveStatus').textContent = 'Lagrar …';
-    var out = clean();
-    var text = JSON.stringify(out, null, 2) + '\n';
-    // hent ferskaste versjon for å få riktig sha (unngår konflikt)
-    api('GET').then(function(cur){
-      return api('PUT', {message:'Oppdatert frå admin', content:b64e(text), sha:cur.sha, branch:cfg.branch});
-    }).then(function(res){
-      sha = res.content.sha; data = out; normalize(); setDirty(false); renderAll();
-      var s = $('saveStatus'); s.className = 'status ok'; s.textContent = 'Lagra! Live om ca. 1 minutt.';
+    var out = clean(), text = JSON.stringify(out, null, 2) + '\n';
+    var tp = autoTranslate().then(function(){ out = clean(); text = JSON.stringify(out, null, 2) + '\n'; });
+    tp.then(uploadPending).then(function(){ return ghFetch(cfg.path, 'GET'); }).then(function(cur){
+      return ghFetch(cfg.path, 'PUT', {message:'Oppdatert frå admin', content:b64e(text), sha:cur.sha, branch:cfg.branch});
+    }).then(function(){
+      data = out; normalize(); orig = JSON.parse(JSON.stringify(data)); setDirty(false); renderAll();
+      var s = $('saveStatus'); s.className = 'status ok'; s.textContent = autoTranslate.failed ? 'Lagra. Nokre språk vart ikkje omsett.' : 'Lagra! Live om ca. 1 minutt.'; autoTranslate.failed = 0;
     }).catch(function(e){
       btn.disabled = false;
       var s = $('saveStatus'); s.className = 'status bad';
@@ -266,48 +407,66 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
   $('saveBtn').onclick = save;
   $('reloadBtn').onclick = function(){ if (dirty && !confirm('Forkaste alle ulagra endringar?')) return; load().catch(function(e){ alert('Feil: ' + e.message); }); };
 
-  /* ---------- Tabs ---------- */
+  /* ---------- Faner ---------- */
+  var ICON = {
+    offers:'<path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>',
+    menu:'<path d="M5 3v8a3 3 0 0 0 3 3v7M8 3v6M11 3v8a3 3 0 0 1-3 3M17 21V3c-2.5 1-4 4-4 8h4"/>',
+    services:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
+    event:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    hours:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    texts:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+    contact:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+    images:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>'
+  };
+  var TABS = [
+    {g:'Innhald'},
+    {id:'offers', t:'Tilbod', d:'Vekas tilbod. Dei byter automatisk kvar veke.'},
+    {id:'menu', t:'Meny og prisar', d:'Rettar, prisar og tillegg.'},
+    {id:'services', t:'Tenester', d:'Drivstoff, vask, toalett og andre tenester.'},
+    {id:'event', t:'Arrangement', d:'Eit kommande arrangement som vert vist i menyen.'},
+    {g:'Nettsida'},
+    {id:'hours', t:'Opningstider', d:'Opningstider, eigen tekst og stengde dagar.'},
+    {id:'texts', t:'Tekstar', d:'Alle tekstar på alle sider, på fem språk.'},
+    {id:'contact', t:'Kontakt', d:'Telefon, e-post, adresse og lenker.'},
+    {id:'images', t:'Bilete', d:'Byt ut bilete på sida og legg til matbilete.'}
+  ];
+  function renderTabs(){
+    $('tabs').innerHTML = TABS.map(function(t){
+      if (t.g) return '<div class="grp">' + t.g + '</div>';
+      return '<button data-tab="' + t.id + '" class="' + (t.id === curTab ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICON[t.id] + '</svg>' + t.t + '</button>';
+    }).join('');
+  }
   $('tabs').addEventListener('click', function(e){
     var b = e.target.closest('button[data-tab]'); if (!b) return;
-    curTab = b.getAttribute('data-tab');
-    document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
-    ['offers','menu','event','hours','closed'].forEach(function(t){ $('tab-' + t).classList.toggle('hidden', t !== curTab); });
+    curTab = b.getAttribute('data-tab'); renderTabs(); renderPane(); window.scrollTo(0,0);
   });
 
-  /* ---------- Hjelparar for felt ---------- */
-  function slug(s){ return String(s || 'kategori').toLowerCase().replace(/[æ]/g,'ae').replace(/[ø]/g,'o').replace(/[å]/g,'a').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '-' + Math.random().toString(36).slice(2,5); }
+  /* ---------- Felthjelparar ---------- */
   function move(arr, i, d){ var j = i + d; if (j < 0 || j >= arr.length) return; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
-  // flerspråkleg felt: nn synleg, resten i "Andre språk"
   function langField(path, obj, label, multiline){
     obj = obj || {};
-    var tag = multiline ? 'textarea' : 'input type="text"';
-    var close = multiline ? '</textarea>' : '';
     function f(l, v){ return multiline ? '<textarea data-path="'+path+'.'+l+'">'+esc(v||'')+'</textarea>' : '<input type="text" data-path="'+path+'.'+l+'" value="'+esc(v||'')+'">'; }
     var others = LANGS.slice(1).map(function(x){ return '<div><label>'+x[1]+'</label>'+f(x[0], obj[x[0]])+'</div>'; }).join('');
-    return '<label>'+label+'</label>'+f('nn', obj.nn)+'<details><summary>Andre språk (valfritt – tomt viser nynorsk)</summary><div class="row c2">'+others+'</div></details>';
+    return '<label>'+label+'</label>'+f('nn', obj.nn)+'<details><summary>Andre språk (vert omsette automatisk når du lagrar)</summary><div class="row c2" style="margin-top:6px">'+others+'</div></details>';
   }
   function getPath(root, path){ var p = path.split('.'), o = root; for (var i=0;i<p.length-1;i++){ var k = /^\d+$/.test(p[i]) ? +p[i] : p[i]; if (o[k] == null) o[k] = {}; o = o[k]; } return {o:o, k:p[p.length-1]}; }
   function bind(root, container){
     container.querySelectorAll('[data-path]').forEach(function(el){
-      var fn = function(){
-        var t = getPath(root, el.getAttribute('data-path'));
-        var key = /^\d+$/.test(t.k) ? +t.k : t.k;
-        t.o[key] = el.type === 'checkbox' ? el.checked : el.value;
-        setDirty(true);
-      };
+      var fn = function(){ var t = getPath(root, el.getAttribute('data-path')); var key = /^\d+$/.test(t.k) ? +t.k : t.k; t.o[key] = el.type === 'checkbox' ? el.checked : el.value; setDirty(true); };
       el.addEventListener('input', fn); el.addEventListener('change', fn);
     });
     container.querySelectorAll('[data-act]').forEach(function(b){ b.addEventListener('click', function(){ actions[b.getAttribute('data-act')](b); }); });
   }
+  function head(t){ var tt = TABS.filter(function(x){ return x.id === t; })[0]; $('tabHead').innerHTML = '<h1>' + tt.t + '</h1><p class="lead">' + tt.d + '</p>'; }
+  function mount(h){ var c = $('pane'); c.innerHTML = h; bind(data, c); return c; }
 
   /* ---------- Tilbod ---------- */
   function renderOffers(){
-    var h = '<p class="help" style="margin-bottom:14px">Sida viser automatisk eit utval av tilboda kvar veke og byter når veka skiftar (måndag). Tilboda forsvinn søndag kl. 21:00. Legg til fleire tilbod enn du viser samstundes, så roterer dei.</p>';
-    h += '<div class="card"><label>Kor mange tilbod vert viste samstundes?</label><input type="number" min="1" max="10" data-path="offersPerWeek" value="'+esc(data.offersPerWeek)+'" style="max-width:120px"></div>';
+    var h = '<div class="card"><h2>Kor mange tilbod vert viste samstundes?</h2><p class="sub">Legg inn fleire tilbod enn du viser, så roterer dei kvar måndag. Tilboda forsvinn søndag kl. 21:00.</p><input type="number" min="1" max="10" data-path="offersPerWeek" value="'+esc(data.offersPerWeek)+'" style="max-width:120px;margin-top:12px"></div>';
     if (!data.offers.length) h += '<p class="empty">Ingen tilbod endå – trykk «Nytt tilbod».</p>';
     data.offers.forEach(function(o, i){
-      h += '<div class="item"><div class="head"><b>'+esc(o.name || 'Nytt tilbod')+'</b><span>'+
-        '<button class="small" data-act="offerUp" data-i="'+i+'" title="Flytt opp">↑</button> <button class="small" data-act="offerDown" data-i="'+i+'" title="Flytt ned">↓</button> <button class="small danger" data-act="offerDel" data-i="'+i+'">Slett</button></span></div>'+
+      h += '<div class="card"><div class="head item" style="display:flex;background:none;padding:0;margin:0 0 6px"><b style="font-size:17px">'+esc(o.name || 'Nytt tilbod')+'</b><span>'+
+        '<button class="small" data-act="offerUp" data-i="'+i+'">↑</button> <button class="small" data-act="offerDown" data-i="'+i+'">↓</button> <button class="small danger" data-act="offerDel" data-i="'+i+'">Slett</button></span></div>'+
         '<label>Namn</label><input type="text" data-path="offers.'+i+'.name" value="'+esc(o.name)+'">'+
         '<label>Skildring</label><textarea data-path="offers.'+i+'.desc">'+esc(o.desc)+'</textarea>'+
         '<div class="row c3"><div><label>Tilbodspris</label><input type="text" data-path="offers.'+i+'.price" value="'+esc(o.price)+'" placeholder="199,-"></div>'+
@@ -315,19 +474,19 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
         '<div><label>Gjeld (valfri)</label><input type="text" data-path="offers.'+i+'.valid" value="'+esc(o.valid)+'" placeholder="Berre denne veka"></div></div></div>';
     });
     h += '<div class="tools"><button class="primary" data-act="offerAdd">+ Nytt tilbod</button></div>';
-    var c = $('tab-offers'); c.innerHTML = h; bind(data, c);
+    mount(h);
   }
 
   /* ---------- Meny ---------- */
   function renderMenu(){
-    var h = '<p class="help" style="margin-bottom:14px">Endre namn og prisar, legg til nye rettar, eller flytt og slett. «Pris med drikke» er prisen når kunden tek med brus 0,5 l – la feltet stå tomt viss rett ikkje har det.</p>';
+    var h = '<p class="help" style="margin-bottom:14px">«Pris med drikke» er prisen når kunden tek med brus 0,5 l. La feltet stå tomt viss retten ikkje har det.</p>';
     data.categories.forEach(function(c, ci){
-      h += '<details class="card cat"'+(c._open ? ' open' : '')+' data-ci="'+ci+'"><summary>'+esc(c.name && c.name.nn || 'Ny kategori')+'</summary>'+
-        '<div class="tools" style="margin:8px 0 4px"><button class="small" data-act="catUp" data-i="'+ci+'">↑ Opp</button> <button class="small" data-act="catDown" data-i="'+ci+'">↓ Ned</button> <button class="small danger" data-act="catDel" data-i="'+ci+'">Slett kategori</button></div>'+
+      h += '<details class="card cat"'+(c._open ? ' open' : '')+' data-ci="'+ci+'"><summary>'+esc(c.name && c.name.nn || 'Ny kategori')+'</summary><div class="body">'+
+        '<div class="tools" style="margin:0 0 6px"><button class="small" data-act="catUp" data-i="'+ci+'">↑ Opp</button> <button class="small" data-act="catDown" data-i="'+ci+'">↓ Ned</button> <button class="small danger" data-act="catDel" data-i="'+ci+'">Slett kategori</button></div>'+
         langField('categories.'+ci+'.name', c.name, 'Kategorinamn')+
         langField('categories.'+ci+'.note', c.note, 'Merknad øvst i kategorien (valfri)')+
         '<label class="chk"><input type="checkbox" data-path="categories.'+ci+'.addons"'+(c.addons ? ' checked' : '')+'> Vis tillegg (ost, bacon, pommes) på rettane i denne kategorien</label>'+
-        '<h2 style="margin-top:20px">Rettar</h2>';
+        '<h2 style="margin-top:22px">Rettar</h2>';
       (c.items || []).forEach(function(it, ii){
         var p = 'categories.'+ci+'.items.'+ii;
         h += '<div class="item"><div class="head"><b>'+esc(it.name && it.name.nn || 'Ny rett')+'</b><span>'+
@@ -337,24 +496,47 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
           '<div><label>Pris med drikke (kr, valfri)</label><input type="number" step="any" inputmode="decimal" data-path="'+p+'.withDrink" value="'+esc(it.withDrink == null ? '' : it.withDrink)+'"></div></div>'+
           langField(p+'.note', it.note, 'Merknad under retten (valfri)')+'</div>';
       });
-      h += '<div class="tools"><button data-act="itemAdd" data-i="'+ci+'">+ Ny rett</button></div></details>';
+      h += '<div class="tools"><button data-act="itemAdd" data-i="'+ci+'">+ Ny rett</button></div></div></details>';
     });
     h += '<div class="tools" style="margin-bottom:22px"><button class="primary" data-act="catAdd">+ Ny kategori</button></div>';
-    h += '<div class="card"><h2>Tillegg til burgerar</h2><div class="row c2">'+
+    h += '<div class="card"><h2>Tillegg til burgerar</h2><p class="sub" style="margin-bottom:12px">Prisar for ost, bacon, pommes og drikke.</p><div class="row c2">'+
       '<div><label>Ost (kr)</label><input type="number" step="any" data-path="addons.cheese" value="'+esc(data.addons.cheese)+'"></div>'+
       '<div><label>Bacon (kr)</label><input type="number" step="any" data-path="addons.bacon" value="'+esc(data.addons.bacon)+'"></div>'+
       '<div><label>Pommes (kr)</label><input type="number" step="any" data-path="addons.fries" value="'+esc(data.addons.fries)+'"></div>'+
       '<div><label>Drikke (kr)</label><input type="number" step="any" data-path="addons.drink" value="'+esc(data.addons.drink)+'"></div></div></div>';
-    var c = $('tab-menu'); c.innerHTML = h; bind(data, c);
+    var c = mount(h);
     c.querySelectorAll('details.cat').forEach(function(d){ d.addEventListener('toggle', function(){ var k = +d.getAttribute('data-ci'); if (data.categories[k]) data.categories[k]._open = d.open; }); });
+  }
+
+  /* ---------- Tenester ---------- */
+  var ICON_NAMES = {fuel:'Drivstoff',wash:'Vask / tørketrommel',toilet:'Toalett',dusj:'Dusj',shower:'Dusj',gas:'Gass',coffee:'Kaffi',food:'Mat',car:'Bil',boat:'Båt'};
+  function renderServices(){
+    var icons = (defaults && defaults.icons && defaults.icons.length) ? defaults.icons : ['fuel','wash','toilet'];
+    var h = '<p class="help" style="margin-bottom:14px">Kvar gruppe får ein tittel, ei punktliste og ei valfri merkelapp (til dømes «Ope 24 timar»).</p>';
+    if (!data.services.length) h += '<p class="empty">Ingen tenester er lagt inn.</p>';
+    data.services.forEach(function(g, gi){
+      var p = 'services.'+gi;
+      h += '<div class="card"><div class="item" style="display:flex;background:none;padding:0;margin:0 0 6px;align-items:center;justify-content:space-between"><b style="font-size:17px">'+esc(g.title && g.title.nn || 'Ny gruppe')+'</b><span>'+
+        '<button class="small" data-act="svcUp" data-i="'+gi+'">↑</button> <button class="small" data-act="svcDown" data-i="'+gi+'">↓</button> <button class="small danger" data-act="svcDel" data-i="'+gi+'">Slett</button></span></div>'+
+        '<label>Ikon</label><select data-path="'+p+'.icon">'+icons.map(function(k){ return '<option value="'+k+'"'+(g.icon === k ? ' selected' : '')+'>'+esc(ICON_NAMES[k] || k)+'</option>'; }).join('')+'</select>'+
+        langField(p+'.title', g.title, 'Tittel')+
+        '<h3 style="margin-top:18px">Punkt i lista</h3>';
+      (g.items || []).forEach(function(it, ii){
+        h += '<div class="item" style="padding:10px 12px"><div class="head" style="margin-bottom:0"><span style="flex:1">'+langField(p+'.items.'+ii, it, 'Tekst')+'</span></div>'+
+          '<div class="tools" style="margin-top:8px"><button class="small" data-act="svcItemUp" data-i="'+gi+'" data-j="'+ii+'">↑</button> <button class="small" data-act="svcItemDown" data-i="'+gi+'" data-j="'+ii+'">↓</button> <button class="small danger" data-act="svcItemDel" data-i="'+gi+'" data-j="'+ii+'">Fjern punkt</button></div></div>';
+      });
+      h += '<div class="tools"><button class="small" data-act="svcItemAdd" data-i="'+gi+'">+ Nytt punkt</button></div>'+
+        langField(p+'.note', g.note, 'Merkelapp (valfri, t.d. «Ope 24 timar i døgnet»)')+'</div>';
+    });
+    h += '<div class="tools"><button class="primary" data-act="svcAdd">+ Ny gruppe</button></div>';
+    mount(h);
   }
 
   /* ---------- Arrangement ---------- */
   function renderEvent(){
-    var ev = data.event, on = !!(ev && ev.name !== undefined && ev !== null);
-    var h = '<p class="help" style="margin-bottom:14px">Arrangementet vert vist i menyen og forsvinn av seg sjølv etter tidspunktet du set under.</p>';
+    var ev = data.event, h = '';
     if (!ev){
-      h += '<p class="empty">Ingen arrangement er lagt inn.</p><div class="tools"><button class="primary" data-act="eventAdd">+ Legg inn arrangement</button></div>';
+      h += '<div class="card"><p class="empty">Ingen arrangement er lagt inn.</p><div class="tools"><button class="primary" data-act="eventAdd">+ Legg inn arrangement</button></div></div>';
     } else {
       h += '<div class="card"><label>Namn</label><input type="text" data-path="event.name" value="'+esc(ev.name)+'">'+
         '<div class="row c2"><div><label>Dato og tid (tekst som vert vist)</label><input type="text" data-path="event.date" value="'+esc(ev.date)+'" placeholder="15. august, kl. 13.30–15.30"></div>'+
@@ -363,36 +545,173 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
         '<label>Skildring</label><textarea data-path="event.desc">'+esc(ev.desc)+'</textarea>'+
         '<label>Premie / pris (valfri)</label><input type="text" data-path="event.prize" value="'+esc(ev.prize)+'">'+
         '<label>Skjul automatisk etter</label><input type="datetime-local" data-path="event.hideAfter" value="'+esc(ev.hideAfter)+'" style="max-width:260px">'+
-        '<div class="tools" style="margin-top:16px"><button class="danger" data-act="eventDel">Fjern arrangementet</button></div></div>';
+        '<div class="tools" style="margin-top:18px"><button class="danger" data-act="eventDel">Fjern arrangementet</button></div></div>';
     }
-    var c = $('tab-event'); c.innerHTML = h; bind(data, c);
+    mount(h);
   }
 
   /* ---------- Opningstider ---------- */
   function renderHours(){
-    var hr = data.hours;
-    var h = '<p class="help" style="margin-bottom:14px">Teksten på alle fem språka vert laga automatisk frå desse tidene.</p>'+
-      '<div class="card"><div class="row c3"><div><label>Opnar</label><input type="time" data-path="hours.open" value="'+esc(hr.open)+'"></div>'+
+    var hr = data.hours, t = data.texts;
+    function tf(k, l, v){ return '<div><label>'+l+'</label><input type="text" data-path="texts.'+k+'.'+l+'" value="'+esc(v||'')+'" placeholder="Tomt = automatisk tekst frå tidene"></div>'; }
+    function block(k, title){
+      var o = t[k] = t[k] || {};
+      return '<h3 style="margin-top:18px">'+title+'</h3><div class="row c2">'+LANGS.map(function(x){ return '<div><label>'+x[1]+'</label><input type="text" data-path="texts.'+k+'.'+x[0]+'" value="'+esc(o[x[0]]||'')+'" placeholder="Tomt = automatisk"></div>'; }).join('')+'</div>';
+    }
+    var h = '<div class="card"><h2>Tider</h2><p class="sub" style="margin-bottom:14px">Teksten på alle fem språka vert laga automatisk frå desse tidene.</p>'+
+      '<div class="row c3"><div><label>Opnar</label><input type="time" data-path="hours.open" value="'+esc(hr.open)+'"></div>'+
       '<div><label>Stengjer</label><input type="time" data-path="hours.close" value="'+esc(hr.close)+'"></div>'+
-      '<div><label>Avgrensa mat etter (tom = ingen)</label><input type="time" data-path="hours.foodUntil" value="'+esc(hr.foodUntil)+'"></div></div></div>';
-    var c = $('tab-hours'); c.innerHTML = h; bind(data, c);
-  }
-
-  function renderClosed(){
-    var list = data.closures = data.closures || [];
-    var h = '<p class="help" style="margin-bottom:14px">Legg inn dagar de har stengt. Ei stripe vert vist øvst på alle sidene i dei 14 dagane før, og medan de har stengt. Etter siste dato forsvinn ho av seg sjølv. For éin dag: fyll berre ut «Frå».</p>';
-    if (!list.length) h += '<p class="empty">Ingen stengde dagar er lagt inn.</p>';
-    list.forEach(function(c, i){
-      h += '<div class="card"><div class="row c2"><div><label>Frå</label><input type="date" data-path="closures.'+i+'.from" value="'+esc(c.from)+'"></div>'+
+      '<div><label>Avgrensa mat etter (tom = ingen)</label><input type="time" data-path="hours.foodUntil" value="'+esc(hr.foodUntil)+'"></div></div></div>'+
+      '<div class="card"><h2>Eigen tekst i staden for tidene</h2><p class="sub">Vil du skrive noko anna enn «Ope 10–21 alle dagar»? Til dømes «Endra opningstider – sjå Facebook». Fyll inn her, så vert teksten brukt i staden for den automatiske. Tomt felt = automatisk tekst.</p>'+
+      block('hoursLine','Tekst om opningstid')+block('limitedFoodNote','Tekst om avgrensa matsal')+'</div>';
+    h += '<div class="card"><h2>Stengde dagar</h2><p class="sub" style="margin-bottom:6px">Ei stripe vert vist øvst på alle sidene i dei 14 dagane før, og medan de har stengt. Etter siste dato forsvinn ho av seg sjølv. For éin dag: fyll berre ut «Frå».</p>';
+    if (!data.closures.length) h += '<p class="empty">Ingen stengde dagar er lagt inn.</p>';
+    data.closures.forEach(function(c, i){
+      h += '<div class="item"><div class="row c2"><div><label>Frå</label><input type="date" data-path="closures.'+i+'.from" value="'+esc(c.from)+'"></div>'+
         '<div><label>Til og med (valfri)</label><input type="date" data-path="closures.'+i+'.to" value="'+esc(c.to)+'"></div></div>'+
         '<label>Melding til kundane (valfri)</label><input type="text" data-path="closures.'+i+'.note" value="'+esc(c.note)+'" placeholder="T.d. Stengt for ferie – opnar igjen 2. januar">'+
-        '<div class="tools" style="margin-top:12px"><button class="danger" data-act="closedDel" data-i="'+i+'">Fjern</button></div></div>';
+        '<div class="tools" style="margin-top:10px"><button class="small danger" data-act="closedDel" data-i="'+i+'">Fjern</button></div></div>';
     });
-    h += '<div class="tools"><button class="primary" data-act="closedAdd">+ Legg til stengt dag</button></div>';
-    var c = $('tab-closed'); c.innerHTML = h; bind(data, c);
+    h += '<div class="tools"><button class="primary" data-act="closedAdd">+ Legg til stengt dag</button></div></div>';
+    mount(h);
   }
 
-  function renderAll(){ renderOffers(); renderMenu(); renderEvent(); renderHours(); renderClosed(); }
+  /* ---------- Tekstar ---------- */
+  var GROUPS = [
+    ['Framside', ['heroTitle','seeMenu','seeDeal','dealTeaser','navHome','orderBtn']],
+    ['Meny', ['menuTitle','drinkNote','withDrink','addonTitle','addonHint','addCheese','addBacon','addFries','addCheeseWord','addBaconWord','addFriesWord','addDrinkWord','prevLbl','nextLbl','orderCall','photoCredit']],
+    ['Vekas tilbod', ['dealTitle','dealWeek','dealNone','dealEnded','dealBadge']],
+    ['Om oss', ['aboutHeading','aboutSub','aboutP1','aboutP2','aboutP3','aboutP4','aboutIce','aboutP5']],
+    ['Informasjon', ['infoLead','infoHoursTitle','infoAllergensCta']],
+    ['Tenester', ['navServices','servicesLead','servicesHelp']],
+    ['Arrangement', ['eventTitle','eventNone']],
+    ['Kontakt og botn', ['contactTitle','contactLead','contactLabel','phoneLabel','mailLabel','addrLabel','orgLabel','fbLink','openMap','mapShow','mapNote','privacyLink','rightsReserved']],
+    ['Meny-lenker', ['navMenu','navInfo','navAbout','navAllergens']],
+    ['Stengt-melding', ['closedToday','closedUntil','closedOn','closedFrom','closedTo']],
+    ['Allergenar', ['allergenLead','introAllergens','allergenSwipe','legendYes','legendWarn','legendBlank','updatedLabel']]
+  ];
+  var LBL = {heroTitle:'Hovudtittel på framsida',seeMenu:'Knapp: sjå menyen',seeDeal:'Knapp: vekas tilbod',dealTeaser:'Tekst under tilbod-kortet',navHome:'Lenke: framside',orderBtn:'Knapp: Bestill (topplinja)',
+    menuTitle:'Tittel på menysida',drinkNote:'Merknad om drikke',withDrink:'Tekst: med drikke',addonTitle:'Tittel: tillegg',addonHint:'Forklaring: tillegg',addCheese:'Tillegg: ost',addBacon:'Tillegg: bacon',addFries:'Tillegg: pommes',addCheeseWord:'Ord: ost',addBaconWord:'Ord: bacon',addFriesWord:'Ord: pommes',addDrinkWord:'Ord: drikke',prevLbl:'Førre-knapp',nextLbl:'Neste-knapp',orderCall:'Tekst: ring for å bestille',photoCredit:'Bilete-kreditering under matbileta',
+    dealTitle:'Tittel: vekas tilbod',dealWeek:'Tekst: gjeld veke',dealNone:'Når det ikkje finst tilbod',dealEnded:'Når veka er over',dealBadge:'Merkelapp på tilbod',
+    aboutHeading:'Overskrift',aboutSub:'Undertittel',aboutP1:'Avsnitt 1',aboutP2:'Avsnitt 2',aboutP3:'Avsnitt 3',aboutP4:'Avsnitt 4',aboutIce:'Avsnitt om is',aboutP5:'Avsluttande avsnitt',
+    infoLead:'Innleiing på informasjonssida',infoHoursTitle:'Tittel: opningstider',infoAllergensCta:'Knapp: sjå allergenar',navServices:'Lenke og tittel: tenester',servicesLead:'Innleiing på tenestesida',servicesHelp:'Tekst nederst på tenestesida',
+    eventTitle:'Tittel: arrangement',eventNone:'Når det ikkje er arrangement',contactTitle:'Tittel: kontakt',contactLead:'Innleiing på kontaktsida',contactLabel:'Ord: kontakt',phoneLabel:'Ord: telefon',mailLabel:'Ord: e-post',addrLabel:'Ord: adresse',orgLabel:'Ord: org.nr.',fbLink:'Lenke: Facebook',openMap:'Lenke: opne i Google Maps',mapShow:'Knapp: vis kart',mapNote:'Personvern-tekst ved kartet',privacyLink:'Lenke: personvern',rightsReserved:'Opphavsrett-tekst',
+    navMenu:'Lenke: meny',navInfo:'Lenke: informasjon',navAbout:'Lenke: om oss',navAllergens:'Lenke: allergenar',closedToday:'Stengt i dag',closedUntil:'Stengt til og med …',closedOn:'Stengt (ein dag)',closedFrom:'Stengt frå …',closedTo:'… til og med',
+    allergenLead:'Innleiing på allergensida',introAllergens:'Forklaring på allergentabellen',allergenSwipe:'Tips om sveiping',legendYes:'Forklaring: inneheld',legendWarn:'Forklaring: spor',legendBlank:'Forklaring: tomt felt',updatedLabel:'Sist oppdatert-tekst'};
+  var LONG = {introAllergens:1,aboutP1:1,aboutP2:1,aboutP3:1,aboutP4:1,aboutP5:1,aboutIce:1,mapNote:1,heroLead:1,dealNone:1,dealEnded:1,addonHint:1,servicesHelp:1,photoCredit:1,contactLead:1,infoLead:1};
+  function curText(k, l){ var o = data.texts[k]; if (o && typeof o[l] === 'string' && o[l] !== '') return decAmp(o[l]); var d = defaults.tr[l] && defaults.tr[l][k]; return decAmp(d == null ? (defaults.tr.nn && defaults.tr.nn[k]) || '' : d); }
+  function renderTexts(){
+    if (!defaults || !defaults.tr.nn){ mount('<div class="card"><p class="empty">Kunne ikkje hente standardtekstane frå nettsida. Last inn sida på nytt.</p></div>'); return; }
+    var q = textQuery.toLowerCase(), used = defaults.used, seen = {}, h = '';
+    h += '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px"><div class="seg" id="langSeg">'+LANGS.map(function(x){ return '<button data-tl="'+x[0]+'" class="'+(x[0] === textLang ? 'on' : '')+'">'+x[1]+'</button>'; }).join('')+'</div></div>';
+    h += '<input type="search" class="search" id="tq" placeholder="Søk i tekstane …" value="'+esc(textQuery)+'">';
+    h += '<p class="help" style="margin-bottom:14px">Skriv berre på nynorsk. Når du lagrar, vert endra tekstar omsette automatisk til engelsk, tysk, fransk og italiensk. Vil du retta ei omsetjing, bytt språk og skriv over. Du redigerer no <b>'+LANGS.filter(function(x){ return x[0] === textLang; })[0][1]+'</b>. Endra tekstar får ei raud merking. Tøm feltet for å gå tilbake til standardteksten. Vil du endre fleire språk, bytt språk øvst.</p>';
+    function field(k){
+      seen[k] = 1;
+      var lab = LBL[k] || k, v = curText(k, textLang), def = decAmp((defaults.tr[textLang] || {})[k] != null ? defaults.tr[textLang][k] : (defaults.tr.nn[k] || ''));
+      var hay = (lab + ' ' + v + ' ' + k).toLowerCase(); if (q && hay.indexOf(q) < 0) return '';
+      var ch = data.texts[k] && typeof data.texts[k][textLang] === 'string' && data.texts[k][textLang] !== '' && decAmp(data.texts[k][textLang]) !== def;
+      var long = LONG[k] || v.length > 70;
+      return '<div class="kv"><label>'+esc(lab)+(ch ? '<span class="pill">endra</span>' : '')+'</label>'+
+        (long ? '<textarea data-tk="'+k+'" data-ph="'+esc(def)+'">'+esc(v)+'</textarea>' : '<input type="text" data-tk="'+k+'" value="'+esc(v)+'">')+'</div>';
+    }
+    GROUPS.forEach(function(g){
+      var inner = g[1].filter(function(k){ return used[k] && defaults.tr.nn[k] !== undefined && k !== 'hoursLine' && k !== 'limitedFoodNote'; }).map(field).join('');
+      if (inner) h += '<div class="card"><h2>'+g[0]+'</h2>'+inner+'</div>';
+    });
+    // allergen-matvarer
+    var fk = Object.keys(defaults.tr.nn).filter(function(k){ return /^(f_|col)/.test(k) && !seen[k]; });
+    var fh = fk.map(field).join('');
+    if (fh) h += '<div class="card"><h2>Allergentabell (matvarer og kolonnenamn)</h2>'+fh+'</div>';
+    var rest = Object.keys(defaults.tr.nn).filter(function(k){ return used[k] && !seen[k] && k !== 'hoursLine' && k !== 'limitedFoodNote' && !/^(f_|col)/.test(k); });
+    var rh = rest.map(field).join('');
+    if (rh) h += '<div class="card"><h2>Andre tekstar</h2>'+rh+'</div>';
+    var c = $('pane'); c.innerHTML = h;
+    c.querySelectorAll('[data-tl]').forEach(function(b){ b.addEventListener('click', function(){ textLang = b.getAttribute('data-tl'); renderTexts(); }); });
+    var tq = $('tq'); tq.addEventListener('input', function(){ textQuery = tq.value; var pos = tq.selectionStart; renderTexts(); var n = $('tq'); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} });
+    c.querySelectorAll('[data-tk]').forEach(function(el){
+      el.addEventListener('input', function(){
+        var k = el.getAttribute('data-tk'); data.texts[k] = data.texts[k] || {};
+        data.texts[k][textLang] = el.value; setDirty(true);
+      });
+    });
+  }
+
+  /* ---------- Kontakt ---------- */
+  function renderContact(){
+    var c = data.contact;
+    function f(k, label, ph, type){ return '<div><label>'+label+'</label><input type="'+(type||'text')+'" data-path="contact.'+k+'" value="'+esc(c[k])+'" placeholder="'+esc(ph)+'"></div>'; }
+    var h = '<div class="card"><h2>Kontaktinfo</h2><p class="sub" style="margin-bottom:14px">Endringar her går inn alle stader på nettsida: topplinja, kontaktsida, botnen, kartet og lenkene. Tomt felt = standardverdien.</p>'+
+      '<div class="row c2">'+f('phone','Telefon (slik det skal visast)','53 75 68 88')+f('email','E-post','krambuabensin@hotmail.com','email')+'</div>'+
+      '<div class="row c2" style="margin-top:12px">'+f('street','Gateadresse','Strondavegen 2694')+f('zip','Postnummer og stad','5593 Skånevik')+'</div>'+
+      '<div class="row c2" style="margin-top:12px">'+f('org','Organisasjonsnummer','990028206')+f('facebook','Facebook-lenke','https://www.facebook.com/…','url')+'</div></div>';
+    mount(h);
+  }
+
+  /* ---------- Bilete ---------- */
+  var SITE_IMGS = [
+    ['images/hero.jpg','Framsidebilete','Stort bilete øvst på framsida.',1600,'jpg'],
+    ['images/harbour.jpg','Hamnebilete','Brukt på kontakt- og 404-sida.',1600,'jpg'],
+    ['images/terrace.jpg','Uteservering','Brukt på informasjons- og om oss-sida.',1600,'jpg'],
+    ['og-image.jpg','Delingsbilete','Vert vist når nokon deler lenka (Facebook, meldingar).',1200,'jpg'],
+    ['images/logo.png','Logo','Den raude Krambua-logoen. Bruk PNG utan bakgrunn.',900,'png']
+  ];
+  function previewSrc(p){ return pending[p] ? pending[p].url : '../' + p + '?t=' + Math.floor(Date.now()/60000); }
+  function resizeImage(file, max, kind){
+    return new Promise(function(res, rej){
+      var rd = new FileReader();
+      rd.onload = function(){
+        var img = new Image();
+        img.onload = function(){
+          var w = img.naturalWidth, h = img.naturalHeight, sc = Math.min(1, max / Math.max(w,h));
+          var cw = Math.round(w*sc), ch = Math.round(h*sc), cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+          var cx = cv.getContext('2d'); if (kind === 'jpg'){ cx.fillStyle = '#fff'; cx.fillRect(0,0,cw,ch); } cx.drawImage(img,0,0,cw,ch);
+          var url = cv.toDataURL(kind === 'png' ? 'image/png' : 'image/jpeg', 0.85);
+          res({b64: url.split(',')[1], url: url});
+        };
+        img.onerror = function(){ rej(new Error('Kunne ikkje lese biletet.')); }; img.src = rd.result;
+      };
+      rd.onerror = function(){ rej(new Error('Kunne ikkje lese fila.')); }; rd.readAsDataURL(file);
+    });
+  }
+  function stageImage(path, file, max, kind){
+    return resizeImage(file, max, kind).then(function(r){ pending[path] = r; setDirty(true); }).catch(function(e){ alert(e.message); });
+  }
+  function renderImages(){
+    var h = '<div class="card"><h2>Bilete på sida</h2><p class="sub" style="margin-bottom:12px">Vel «Byt ut», så vert det nye biletet lagt klart. Det går live når du trykkjer <b>Lagre</b>. Biletet vert gjort passe stort automatisk.</p><div class="pv">';
+    SITE_IMGS.forEach(function(x, i){
+      h += '<div class="tile'+(pending[x[0]] ? ' pending' : '')+'"><img class="'+(x[4] === 'png' ? 'contain' : '')+'" src="'+esc(previewSrc(x[0]))+'" alt=""><div class="nm">'+x[1]+(pending[x[0]] ? '<span class="pill">nytt</span>' : '')+'</div><div class="ds">'+x[2]+'</div>'+
+        '<label class="upl">Byt ut<input type="file" accept="image/*" data-site="'+i+'"></label></div>';
+    });
+    h += '</div></div>';
+    h += '<div class="card"><h2>Matbilete i menyen</h2><p class="sub">Biletene vert viste øvst i kvar kategori.</p></div>';
+    data.categories.forEach(function(c, ci){
+      c.images = c.images || [];
+      h += '<div class="card"><h3>'+esc(c.name && c.name.nn || 'Kategori')+'</h3>';
+      if (!c.images.length) h += '<p class="empty">Ingen bilete.</p>';
+      h += '<div class="pv">';
+      c.images.forEach(function(im, ii){
+        var src = pending[im.src] ? pending[im.src].url : '../' + im.src;
+        h += '<div class="tile'+(pending[im.src] ? ' pending' : '')+'"><img src="'+esc(src)+'" alt=""><label style="margin-top:8px">Skildring av biletet (for synshemma)</label><input type="text" data-path="categories.'+ci+'.images.'+ii+'.alt.nn" value="'+esc(im.alt && im.alt.nn)+'">'+
+          '<div class="tools" style="margin-top:8px"><button class="small" data-act="imgUp" data-i="'+ci+'" data-j="'+ii+'">←</button> <button class="small" data-act="imgDown" data-i="'+ci+'" data-j="'+ii+'">→</button> <button class="small danger" data-act="imgDel" data-i="'+ci+'" data-j="'+ii+'">Fjern</button></div></div>';
+      });
+      h += '</div><div class="tools"><label class="upl" style="display:inline-flex;background:var(--fill);padding:8px 16px;border-radius:999px;font-size:14px;color:var(--accent);cursor:pointer;margin:0;font-weight:500">+ Legg til bilete<input type="file" accept="image/*" style="display:none" data-cat="'+ci+'"></label></div></div>';
+    });
+    var c = mount(h);
+    c.querySelectorAll('input[data-site]').forEach(function(inp){ inp.addEventListener('change', function(){ var x = SITE_IMGS[+inp.getAttribute('data-site')]; if (inp.files[0]) stageImage(x[0], inp.files[0], x[3], x[4]).then(renderImages); }); });
+    c.querySelectorAll('input[data-cat]').forEach(function(inp){ inp.addEventListener('change', function(){
+      var ci = +inp.getAttribute('data-cat'), cat = data.categories[ci]; if (!inp.files[0]) return;
+      var path = 'images/' + (cat.id || 'meny').replace(/[^a-z0-9-]/gi,'') + '-' + Date.now().toString(36) + '.jpg';
+      stageImage(path, inp.files[0], 1600, 'jpg').then(function(){ cat.images = cat.images || []; cat.images.push({src:path, alt:{nn:''}}); renderImages(); });
+    }); });
+  }
+
+  /* ---------- Rendering ---------- */
+  function renderPane(){
+    head(curTab);
+    ({offers:renderOffers, menu:renderMenu, services:renderServices, event:renderEvent, hours:renderHours, texts:renderTexts, contact:renderContact, images:renderImages})[curTab]();
+  }
+  function renderAll(){ renderTabs(); renderPane(); }
 
   /* ---------- Handlingar ---------- */
   var actions = {
@@ -408,10 +727,21 @@ code{background:#EFEBE2;padding:1px 6px;border-radius:4px;font-size:13px}
     itemDel: function(b){ var c = data.categories[+b.dataset.i], it = c.items[+b.dataset.j]; if (!confirm('Slette «' + (it.name && it.name.nn || '') + '»?')) return; c.items.splice(+b.dataset.j,1); c._open = true; setDirty(true); renderMenu(); },
     itemUp: function(b){ var c = data.categories[+b.dataset.i]; move(c.items, +b.dataset.j, -1); c._open = true; setDirty(true); renderMenu(); },
     itemDown: function(b){ var c = data.categories[+b.dataset.i]; move(c.items, +b.dataset.j, 1); c._open = true; setDirty(true); renderMenu(); },
-    closedAdd: function(){ data.closures.push({from:'',to:'',note:''}); setDirty(true); renderClosed(); },
-    closedDel: function(b){ data.closures.splice(+b.dataset.i,1); setDirty(true); renderClosed(); },
+    svcAdd: function(){ data.services.push({icon:(defaults && defaults.icons[0]) || 'fuel', title:{nn:''}, items:[{nn:''}]}); setDirty(true); renderServices(); },
+    svcDel: function(b){ var i = +b.dataset.i; if (!confirm('Slette gruppa «' + (data.services[i].title && data.services[i].title.nn || '') + '»?')) return; data.services.splice(i,1); setDirty(true); renderServices(); },
+    svcUp: function(b){ move(data.services, +b.dataset.i, -1); setDirty(true); renderServices(); },
+    svcDown: function(b){ move(data.services, +b.dataset.i, 1); setDirty(true); renderServices(); },
+    svcItemAdd: function(b){ var g = data.services[+b.dataset.i]; g.items = g.items || []; g.items.push({nn:''}); setDirty(true); renderServices(); },
+    svcItemDel: function(b){ data.services[+b.dataset.i].items.splice(+b.dataset.j,1); setDirty(true); renderServices(); },
+    svcItemUp: function(b){ move(data.services[+b.dataset.i].items, +b.dataset.j, -1); setDirty(true); renderServices(); },
+    svcItemDown: function(b){ move(data.services[+b.dataset.i].items, +b.dataset.j, 1); setDirty(true); renderServices(); },
+    closedAdd: function(){ data.closures.push({from:'',to:'',note:''}); setDirty(true); renderHours(); },
+    closedDel: function(b){ data.closures.splice(+b.dataset.i,1); setDirty(true); renderHours(); },
     eventAdd: function(){ data.event = {name:'',date:'',place:'Krambua',age:'',desc:'',prize:'',hideAfter:''}; setDirty(true); renderEvent(); },
-    eventDel: function(){ if (!confirm('Fjerne arrangementet frå nettsida?')) return; data.event = null; setDirty(true); renderEvent(); }
+    eventDel: function(){ if (!confirm('Fjerne arrangementet frå nettsida?')) return; data.event = null; setDirty(true); renderEvent(); },
+    imgUp: function(b){ move(data.categories[+b.dataset.i].images, +b.dataset.j, -1); setDirty(true); renderImages(); },
+    imgDown: function(b){ move(data.categories[+b.dataset.i].images, +b.dataset.j, 1); setDirty(true); renderImages(); },
+    imgDel: function(b){ var c = data.categories[+b.dataset.i], im = c.images[+b.dataset.j]; if (!confirm('Fjerne dette biletet frå menyen?')) return; delete pending[im.src]; c.images.splice(+b.dataset.j,1); setDirty(true); renderImages(); }
   };
 })();
 </script>
