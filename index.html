@@ -895,13 +895,7 @@ footer .foot-grid img{background:#fff;padding:8px 10px;border-radius:8px;height:
   }
 
   /* ---------- Tenester og stengde dagar ---------- */
-  var EXTRA_TR = {
-    nn:{navServices:'Tenester',servicesLead:'Drivstoff, vask og toalett.',servicesHelp:'Spørsmål? Ring oss.'},
-    en:{navServices:'Services',servicesLead:'Fuel, laundry and toilet.',servicesHelp:'Questions? Give us a call.'},
-    de:{navServices:'Service',servicesLead:'Kraftstoff, Wäsche und Toilette.',servicesHelp:'Fragen? Ruf uns an.'},
-    fr:{navServices:'Services',servicesLead:'Carburant, lessive et toilettes.',servicesHelp:'Des questions ? Appelez-nous.'},
-    it:{navServices:'Servizi',servicesLead:'Carburante, lavanderia e bagno.',servicesHelp:'Domande? Chiamaci.'}
-  };
+  var EXTRA_TR = {"nn": {"navServices": "Tenester", "servicesLead": "Drivstoff, vask og toalett.", "servicesHelp": "Spørsmål? Ring oss.", "closedToday": "Stengt i dag", "closedUntil": "Stengt til og med", "closedOn": "Stengt", "closedFrom": "Stengt frå", "closedTo": "til og med"}, "en": {"navServices": "Services", "servicesLead": "Fuel, laundry and toilet.", "servicesHelp": "Questions? Give us a call.", "closedToday": "Closed today", "closedUntil": "Closed until and including", "closedOn": "Closed", "closedFrom": "Closed from", "closedTo": "to"}, "de": {"navServices": "Service", "servicesLead": "Kraftstoff, Wäsche und Toilette.", "servicesHelp": "Fragen? Ruf uns an.", "closedToday": "Heute geschlossen", "closedUntil": "Geschlossen bis einschließlich", "closedOn": "Geschlossen am", "closedFrom": "Geschlossen vom", "closedTo": "bis"}, "fr": {"navServices": "Services", "servicesLead": "Carburant, lessive et toilettes.", "servicesHelp": "Des questions ? Appelez-nous.", "closedToday": "Fermé aujourd’hui", "closedUntil": "Fermé jusqu’au", "closedOn": "Fermé le", "closedFrom": "Fermé du", "closedTo": "au"}, "it": {"navServices": "Servizi", "servicesLead": "Carburante, lavanderia e bagno.", "servicesHelp": "Domande? Chiamaci.", "closedToday": "Chiuso oggi", "closedUntil": "Chiuso fino al", "closedOn": "Chiuso il", "closedFrom": "Chiuso dal", "closedTo": "al"}};
   Object.keys(EXTRA_TR).forEach(function(l){ if (translations[l]) for (var k in EXTRA_TR[l]) translations[l][k] = EXTRA_TR[l][k]; });
   var SVC_ICONS = {"fuel": "<path d=\"M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16\"/><path d=\"M3 21h12\"/><path d=\"M7 7h4\"/><path d=\"M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3\"/>", "wash": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/><path d=\"M8 7h.01M11 7h.01\"/>", "wc": "<circle cx=\"7\" cy=\"5\" r=\"1.6\"/><path d=\"M5 9h4v6H8v6H6v-6H5z\"/><circle cx=\"17\" cy=\"5\" r=\"1.6\"/><path d=\"M17 9l3 8h-2v4h-2v-4h-2z\"/>"};
   function renderServices(){
@@ -927,7 +921,7 @@ footer .foot-grid img{background:#fff;padding:8px 10px;border-radius:8px;height:
     function day(s){ var a = s.split('-'); return Date.UTC(+a[0], +a[1]-1, +a[2]); }
     var loc = {nn:'nn-NO',en:'en-GB',de:'de-DE',fr:'fr-FR',it:'it-IT'}[lang] || 'nn-NO';
     function fd(s){ return new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(day(s))); }
-    var act = null, soon = null, tx = CLOSED_TX[lang] || CLOSED_TX.nn;
+    var act = null, soon = null, tx = {today:T('closedToday'),until:T('closedUntil'),on:T('closedOn'),from:T('closedFrom'),to:T('closedTo')};
     list.sort(function(a,b){ return a.from < b.from ? -1 : 1; }).forEach(function(c){
       var to = c.to || c.from;
       if (c.from <= today && today <= to){ if (!act) act = c; }
@@ -940,6 +934,48 @@ footer .foot-grid img{background:#fff;padding:8px 10px;border-radius:8px;height:
     else msg = one ? tx.on+' '+fd(c.from) : tx.from+' '+fd(c.from)+' '+tx.to+' '+fd(to);
     var note = c.note ? '<small>'+esc(c.note)+'</small>' : '';
     el.className = 'notice' + (act ? '' : ' soon'); el.innerHTML = msg + note; el.hidden = false;
+  }
+
+  /* ---------- Tekstar og kontaktinfo frå admin (data.json) ---------- */
+  function applyTexts(){
+    var t = DATA.texts || {};
+    Object.keys(t).forEach(function(k){
+      var o = t[k] || {};
+      Object.keys(o).forEach(function(l){ if (translations[l] && typeof o[l] === 'string' && o[l] !== '') translations[l][k] = o[l]; });
+    });
+  }
+  var C0 = {phone:'53 75 68 88', tel:'+4753756888', email:'krambuabensin@hotmail.com', street:'Strondavegen 2694', zip:'5593 Skånevik', org:'990028206', fb:'https://www.facebook.com/share/191dtpgJx7/?mibextid=wwXIfr'};
+  function cc(){
+    var c = DATA.contact || {}, d = C0, o = {};
+    o.phone = String(c.phone || d.phone).trim();
+    var digits = o.phone.replace(/\D/g,'');
+    o.tel = c.tel ? c.tel : (digits.length === 8 ? '+47' + digits : (o.phone.charAt(0) === '+' ? '+' + digits : digits));
+    if (!c.phone) o.tel = d.tel;
+    o.email = String(c.email || d.email).trim(); o.street = String(c.street || d.street).trim();
+    o.zip = String(c.zip || d.zip).trim(); o.org = String(c.org || d.org).trim(); o.fb = String(c.facebook || d.fb).trim();
+    return o;
+  }
+  window.__krambuaApplyContact = function(){ applyContact(); };
+  function mapQ(){ var c = cc(); return encodeURIComponent(c.street + ', ' + c.zip); }
+  function applyContact(){
+    var c = cc(), d = C0;
+    var pairs = [[d.phone, c.phone],[d.email, c.email],[d.street, c.street],[d.zip, c.zip],[d.org, c.org]].filter(function(p){ return p[0] !== p[1]; });
+    if (pairs.length){
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+      while ((n = w.nextNode())) { var pn = n.parentNode && n.parentNode.nodeName; if (pn !== 'SCRIPT' && pn !== 'STYLE') list.push(n); }
+      list.forEach(function(n){ var v = n.nodeValue, nv = v; pairs.forEach(function(p){ if (nv.indexOf(p[0]) > -1) nv = nv.split(p[0]).join(p[1]); }); if (nv !== v) n.nodeValue = nv; });
+    }
+    document.querySelectorAll('a[href^="tel:"]').forEach(function(a){ a.setAttribute('href', 'tel:' + c.tel); if (a.getAttribute('aria-label')) a.setAttribute('aria-label', 'Ring ' + c.phone); });
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){ a.setAttribute('href', 'mailto:' + c.email); });
+    document.querySelectorAll('a[href*="facebook.com"]').forEach(function(a){ a.setAttribute('href', c.fb); });
+    document.querySelectorAll('a[href*="google.com/maps/search"]').forEach(function(a){ a.setAttribute('href', 'https://www.google.com/maps/search/?api=1&query=' + mapQ()); });
+    document.querySelectorAll('iframe[src*="google.com/maps"]').forEach(function(f){ var u = 'https://www.google.com/maps?q=' + mapQ() + '&output=embed'; if (f.getAttribute('src') !== u) f.setAttribute('src', u); });
+    try{
+      var ld = document.querySelector('script[type="application/ld+json"]');
+      if (ld && !ld.__done){ var j = JSON.parse(ld.textContent); j.telephone = c.tel; j.email = c.email;
+        if (j.address){ j.address.streetAddress = c.street; var m = /^(\d{4})\s+(.*)$/.exec(c.zip); if (m){ j.address.postalCode = m[1]; j.address.addressLocality = m[2]; } }
+        ld.textContent = JSON.stringify(j); ld.__done = true; }
+    }catch(e){}
   }
   /* ---------- i18n ---------- */
   function applyLang(l){
@@ -954,7 +990,7 @@ footer .foot-grid img{background:#fff;padding:8px 10px;border-radius:8px;height:
     t.querySelector('.flag').textContent = flagMap[lang];
     t.querySelector('.code').textContent = lang.toUpperCase();
     try{ localStorage.setItem('krambuaLang', lang); }catch(e){}
-    renderCategory(); renderDeals(); renderEvent(); renderServices(); renderNotice(); setTitle();
+    renderCategory(); renderDeals(); renderEvent(); renderServices(); renderNotice(); setTitle(); applyContact();
   }
 
   /* ---------- Meny ---------- */
@@ -1119,6 +1155,7 @@ footer .foot-grid img{background:#fff;padding:8px 10px;border-radius:8px;height:
       } else window.scrollTo(0,0);
     }
     wasMenu = isMenu;
+    applyContact();
   }
   window.addEventListener('hashchange', function(){ route(false); });
 
@@ -1142,6 +1179,7 @@ footer .foot-grid img{background:#fff;padding:8px 10px;border-radius:8px;height:
   function boot(d){
     if (d && d.categories) DATA = d;
     deriveHours();
+    applyTexts();
     var saved = 'nn'; try{ saved = localStorage.getItem('krambuaLang') || 'nn'; }catch(e){}
     applyLang(saved);
     route(true);
@@ -1161,7 +1199,7 @@ footer .foot-grid img{background:#fff;padding:8px 10px;border-radius:8px;height:
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.map-btn'); if(!b) return;
     var m = b.closest('.map'); if(!m) return;
-    m.innerHTML = '<iframe src="https://www.google.com/maps?q=Strondavegen+2694,+5593+Sk%C3%A5nevik&output=embed" referrerpolicy="no-referrer-when-downgrade" title="Kart"></iframe>';
+    m.innerHTML = '<iframe src="https://www.google.com/maps?q=Strondavegen+2694,+5593+Sk%C3%A5nevik&output=embed" referrerpolicy="no-referrer-when-downgrade" title="Kart"></iframe>'; try{ window.__krambuaApplyContact(); }catch(e){}
   });
 </script>
 </body>
